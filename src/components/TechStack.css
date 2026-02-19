@@ -1,0 +1,113 @@
+.tech-stack {
+    padding: var(--spacing-5xl) 0;
+    overflow: hidden;
+}
+
+.tech-stack__header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--spacing-3xl);
+}
+
+.tech-stack__marquee-wrapper {
+    position: relative;
+    will-change: transform, opacity;
+}
+
+/* Edge Fades */
+.tech-stack__fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 200px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.tech-stack__fade--left {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg-primary), transparent);
+}
+
+.tech-stack__fade--right {
+    right: 0;
+    background: linear-gradient(-90deg, var(--bg-primary), transparent);
+}
+
+/* Marquee */
+.tech-stack__marquee {
+    overflow: hidden;
+    margin-bottom: var(--spacing-md);
+}
+
+.tech-stack__track {
+    display: flex;
+    gap: var(--spacing-sm);
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.tech-stack__track--reverse {
+    animation: marqueeReverse 35s linear infinite;
+}
+
+@keyframes marqueeReverse {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Item */
+.tech-stack__item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-stack__item:hover {
+    background: var(--bg-primary);
+    border-color: rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tech-stack__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.tech-stack__item:hover .tech-stack__dot {
+    transform: scale(1.4);
+}
+
+.tech-stack__name {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.tech-stack__item:hover .tech-stack__name {
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .tech-stack__fade {
+        width: 80px;
+    }
+}

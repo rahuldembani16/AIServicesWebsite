@@ -1,0 +1,125 @@
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+    position: relative;
+}
+
+.process-step {
+    padding: var(--spacing-xl);
+    background: var(--bg-primary);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-lg);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.process-step:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.process-step__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.process-step__number {
+    font-size: var(--fs-3xl);
+    font-weight: 900;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.process-step__duration {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    background: rgba(59, 130, 246, 0.06);
+    color: var(--accent-blue);
+    border-radius: var(--radius-full);
+}
+
+.process-step__title {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.process-step__desc {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-lg);
+}
+
+.process-step__deliverables-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.process-step__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.process-step__tag {
+    padding: 0.2rem 0.6rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+}
+
+/* Connector arrow between steps */
+.process-step__connector {
+    display: none;
+}
+
+@media (min-width: 1025px) {
+    .process-step__connector {
+        display: block;
+        position: absolute;
+        right: -20px;
+        top: 50%;
+        width: 24px;
+        height: 2px;
+        background: var(--gradient-primary);
+        z-index: 1;
+    }
+
+    .process-step__connector::after {
+        content: '';
+        position: absolute;
+        right: -2px;
+        top: -3px;
+        width: 0;
+        height: 0;
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        border-left: 6px solid var(--accent-purple);
+    }
+}
+
+@media (max-width: 1024px) {
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+}
