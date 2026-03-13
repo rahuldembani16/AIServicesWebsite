@@ -12,7 +12,14 @@ const services = [
         tags: ['NLP', 'Voice AI', 'Automation', 'Chatbots'],
         accent: 'blue',
         gradient: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
-        emoji: '\u{1F916}',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+            </svg>
+        ),
         features: ['24/7 availability', '97% accuracy', '25+ languages'],
     },
     {
@@ -21,8 +28,13 @@ const services = [
         tags: ['iOS', 'Android', 'React Native', 'Flutter'],
         accent: 'purple',
         gradient: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-        emoji: '\u{1F4F1}',
-        features: ['Cross-platform', '4.8\u2605 rating', '50M+ users'],
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+        ),
+        features: ['Cross-platform', '4.8★ rating', '50M+ users'],
     },
     {
         title: 'Web App Development',
@@ -30,7 +42,13 @@ const services = [
         tags: ['React', 'Next.js', 'Node.js', 'Cloud'],
         accent: 'emerald',
         gradient: 'linear-gradient(135deg, #10b981, #06b6d4)',
-        emoji: '\u{1F310}',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+        ),
         features: ['99.99% uptime', 'Sub-200ms loads', 'SEO optimized'],
     },
     {
@@ -39,7 +57,12 @@ const services = [
         tags: ['Enterprise', 'Architecture', 'API', 'Integration'],
         accent: 'orange',
         gradient: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-        emoji: '\u2699\uFE0F',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+            </svg>
+        ),
         features: ['SOC 2 compliant', 'Scalable infra', 'Legacy migration'],
     },
     {
@@ -48,16 +71,28 @@ const services = [
         tags: ['ML Models', 'NLP', 'Computer Vision', 'MLOps'],
         accent: 'blue',
         gradient: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-        emoji: '\u{1F9E0}',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z" />
+                <circle cx="8" cy="14" r="1" />
+                <circle cx="16" cy="14" r="1" />
+            </svg>
+        ),
         features: ['95% model accuracy', 'Real-time inference', 'Auto-scaling'],
     },
     {
         title: 'Tech Consulting & Strategy',
-        description: 'Strategic technology consulting to help you make the right decisions \u2014 from architecture reviews to digital transformation roadmaps.',
+        description: 'Strategic technology consulting to help you make the right decisions — from architecture reviews to digital transformation roadmaps.',
         tags: ['Strategy', 'Architecture', 'Cloud', 'Security'],
         accent: 'purple',
         gradient: 'linear-gradient(135deg, #ec4899, #8b5cf6)',
-        emoji: '\u{1F4CA}',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+        ),
         features: ['200+ companies advised', 'CTO-level guidance', '40+ industries'],
     },
 ];
@@ -141,7 +176,7 @@ const Services = () => {
                         >
                             {/* Visual illustration area */}
                             <div className="service-card__visual" style={{ background: service.gradient }}>
-                                <span className="service-card__emoji">{service.emoji}</span>
+                                <span className="service-card__icon">{service.icon}</span>
                                 <div className="service-card__visual-pattern">
                                     <div className="service-card__circle service-card__circle--1" />
                                     <div className="service-card__circle service-card__circle--2" />

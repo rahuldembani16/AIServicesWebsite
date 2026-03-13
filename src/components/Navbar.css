@@ -18,6 +18,11 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
+[data-theme="dark"] .navbar--scrolled {
+    background: rgba(10, 10, 15, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 /* Scroll Progress Bar */
 .navbar__progress {
     position: absolute;
@@ -114,6 +119,39 @@
 .navbar__cta:hover {
     transform: translateY(-2px) scale(1.05);
     box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+}
+
+.navbar__theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--bg-secondary);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.navbar__theme-toggle:hover {
+    background: var(--bg-tertiary);
+    transform: scale(1.1);
+}
+
+[data-theme="dark"] .navbar__theme-toggle {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar__theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.navbar__theme-toggle:hover svg {
+    color: var(--text-primary);
 }
 
 .navbar__hamburger {

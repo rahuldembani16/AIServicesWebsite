@@ -1,8 +1,13 @@
 .footer {
     position: relative;
     padding: var(--spacing-5xl) 0 0;
-    background: var(--bg-secondary);
+    background: var(--bg-primary);
     overflow: hidden;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .footer {
+    border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .footer__glow {
@@ -12,7 +17,7 @@
     transform: translateX(-50%);
     width: 800px;
     height: 400px;
-    background: radial-gradient(ellipse, rgba(59, 130, 246, 0.05), transparent 70%);
+    background: radial-gradient(ellipse, rgba(59, 130, 246, 0.08), transparent 70%);
     pointer-events: none;
 }
 
@@ -30,8 +35,9 @@
 }
 
 .footer__cta-title {
+    font-family: var(--font-display);
     font-size: var(--fs-4xl);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.15;
     margin-bottom: var(--spacing-md);
     color: var(--text-primary);
@@ -53,6 +59,11 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
+[data-theme="dark"] .footer__form-wrapper {
+    background: var(--bg-secondary);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
 /* Step Indicators */
 .footer__form-step-indicators {
     display: flex;
@@ -66,6 +77,10 @@
     border-radius: var(--radius-full);
     background: rgba(0, 0, 0, 0.08);
     transition: background var(--transition-base);
+}
+
+[data-theme="dark"] .footer__form-step-dot {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .footer__form-step-dot.active {
@@ -114,6 +129,11 @@
     transition: all var(--transition-fast);
 }
 
+[data-theme="dark"] .footer__form-input {
+    background: var(--bg-tertiary);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
 .footer__form-input::placeholder {
     color: var(--text-tertiary);
 }
@@ -148,9 +168,19 @@
     transition: all var(--transition-fast);
 }
 
+[data-theme="dark"] .footer__form-option {
+    background: var(--bg-tertiary);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
 .footer__form-option:hover {
     background: var(--bg-tertiary);
     border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .footer__form-option:hover {
+    background: var(--bg-primary);
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
 .footer__form-option.active {
@@ -215,6 +245,10 @@
     margin-bottom: var(--spacing-3xl);
 }
 
+[data-theme="dark"] .footer__divider {
+    background: rgba(255, 255, 255, 0.06);
+}
+
 /* Bottom */
 .footer__bottom {
     display: grid;
@@ -272,6 +306,11 @@
     transition: all var(--transition-base);
 }
 
+[data-theme="dark"] .footer__social {
+    background: var(--bg-secondary);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
 .footer__social:hover {
     background: var(--gradient-primary);
     color: white;
@@ -287,6 +326,10 @@
     align-items: center;
     padding: var(--spacing-lg) 0;
     border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .footer__copyright {
+    border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .footer__copyright p {

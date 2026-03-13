@@ -9,6 +9,10 @@
     background: var(--bg-secondary);
 }
 
+[data-theme="dark"] .hero {
+    background: var(--bg-primary);
+}
+
 .hero__particles {
     position: absolute;
     inset: 0;
@@ -96,8 +100,9 @@
 
 /* Title */
 .hero__title {
+    font-family: var(--font-display);
     font-size: var(--fs-7xl);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.03em;
     margin-bottom: var(--spacing-xl);
@@ -201,6 +206,11 @@
     border-radius: var(--radius-xl);
     backdrop-filter: blur(10px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .hero__stats {
+    background: rgba(18, 18, 26, 0.8);
+    border-color: rgba(255, 255, 255, 0.06);
 }
 
 .hero__stat {

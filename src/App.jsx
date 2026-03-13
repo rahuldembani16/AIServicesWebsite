@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,10 +13,21 @@ import ContactPage from './pages/ContactPage';
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') || 'light';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
   useEffect(() => {
     ScrollTrigger.refresh();
 
-    // Custom cursor trail effect
     const cursor = document.createElement('div');
     cursor.className = 'cursor-glow';
     document.body.appendChild(cursor);
@@ -38,10 +49,17 @@ function App() {
     };
   }, []);
 
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
   return (
     <Router>
-      <Navbar />
-      <main>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <Navbar toggleTheme={toggleTheme} currentTheme={theme} />
+      <main id="main-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

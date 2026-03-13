@@ -10,12 +10,24 @@ const HomePage = () => {
     return (
         <>
             <Hero />
-            <Services />
-            <WhyChooseUs />
-            <TechStack />
-            <Process />
-            <CaseStudies />
-            <Testimonials />
+            <section className="section section--pattern">
+                <Services />
+            </section>
+            <section className="section">
+                <WhyChooseUs />
+            </section>
+            <section className="section section--alt section--pattern">
+                <TechStack />
+            </section>
+            <section className="section">
+                <Process />
+            </section>
+            <section className="section section--alt">
+                <CaseStudies />
+            </section>
+            <section className="section section--pattern">
+                <Testimonials />
+            </section>
         </>
     );
 };
